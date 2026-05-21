@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Wish Aquarium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="acuario-app">
+  <div class="control-audio" onclick="alternarSonidoMar()">🔊 <span id="txt-audio">Sonido</span></div>
+
+  <div class="luces-sol"></div>
+  <div class="ondas-superficie"></div>
+  
+  <div class="particulas-marinas">
+    <div class="burbuja-decorativa bb-1"></div>
+    <div class="burbuja-decorativa bb-2"></div>
+    <div class="burbuja-decorativa bb-3"></div>
+  </div>
+  
+  <div class="pecera-detalles">
+    <div class="planta alga-atras a-left"></div>
+    <div class="planta alga-atras a-right"></div>
+    <div class="suelo-marino">
+      <div class="coral-ilustrado co-1">🌸</div>
+      <div class="coral-ilustrado co-2">🌿</div>
+      <div class="estrella-mar">⭐</div>
+    </div>
+  </div>
+
+  <div id="contenedor-comida"></div>
+
+  <div id="pantalla-bienvenida" class="capa-flujo active">
+    <div class="tarjeta-cozy text-center">
+      <div class="icono-decorativo-modal">🐠✨</div>
+      <h2>Wish Aquarium</h2>
+      <p>Un lugar donde los deseos se convierten en peces vivos. Aqui puedes cuidar tus metas y apoyar las de otros en un entorno anonimo y tranquilo.</p>
+      <button class="btn-lindo" onclick="avanzarALogin()">Entrar 💕</button>
+    </div>
+  </div>
+
+  <div id="pantalla-login" class="capa-flujo">
+    <div class="tarjeta-cozy text-center">
+      <div class="icono-decorativo-modal">🔑🔑</div>
+      <h2>Iniciar Sesión</h2>
+      <p>Conéctate de forma segura. Tu identidad nunca será revelada a otros usuarios.</p>
+      <div class="grupo-botones-login">
+        <button class="btn-login-opt" onclick="avanzarACrearDeseo()">Continuar con Google</button>
+        <button class="btn-login-opt" onclick="avanzarACrearDeseo()">Usar mi Número</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pantalla-crear-deseo" class="capa-flujo">
+    <div class="tarjeta-cozy text-center">
+      <div class="icono-decorativo-modal">📝🌸</div>
+      <h2>Pide tu deseo</h2>
+      <p>Escribe la meta o anhelo secreto que quieras cumplir para darle vida a tu Pez:</p>
+      <input type="text" id="input-nuevo-deseo" placeholder="Mi deseo es..." />
+      <button class="btn-lindo" style="margin-top: 15px;" onclick="darVidaAlPez()">Dar Vida ✨</button>
+    </div>
+  </div>
+
+  <div id="interfaz-acuario" class="interfaz-juego" style="display: none;">
+    
+    <div class="contenedor-notificacion">
+      <div class="burbuja-discurso">
+        <p id="texto-deseo-display">"Cuidando tu meta..."</p>
+      </div>
+    </div>
+
+    <div class="escenario-pez" id="escenario-contenedor-pez">
+      <div id="mi-pez" class="pez-base pez-goldfish color-naranja">
+        <div class="cuerpo-entero">
+          <div class="manchita m1"></div>
+          
+          <div class="ojito-lindo">
+            <div class="brillo-luz b-grande"></div>
+            <div class="brillo-luz b-chiquito"></div>
+            <div id="slot-ojo" class="ranura-accesorio-ojo"></div>
+          </div>
+          
+          <div class="boca-sonrisa-feliz"></div>
+          <div class="cachetito-sonrojado"></div>
+          
+          <div id="slot-cabeza" class="ranura-accesorio-cabeza"></div>
+        </div>
+        
+        <div class="aleta-dorsal-cozy"></div>
+        <div class="cola-cozy-sup"></div>
+        <div class="cola-cozy-inf"></div>
+        <div class="aleta-pectoral-cozy"></div>
+      </div>
+    </div>
+
+    <div id="panel-estilo" class="panel-personalizar-extensive">
+      <button class="btn-esquina-cerrar" onclick="cancelarCambiosEstilo()">✕</button>
+      <div class="titulo-avatar-seccion">Armario del Pez 🎨</div>
+      
+      <div class="pestanas-navegacion">
+        <button id="btn-tab-especie" class="tab-btn activa" onclick="cambiarPestanaEstilo('tab-especie')">Forma</button>
+        <button id="btn-tab-color" class="tab-btn" onclick="cambiarPestanaEstilo('tab-color')">Color</button>
+        <button id="btn-tab-accesorios" class="tab-btn" onclick="cambiarPestanaEstilo('tab-accesorios')">Ropita</button>
+      </div>
+
+      <div class="cuerpo-tabs-contenedor">
+        <div id="tab-especie" class="contenido-pestana activa">
+          <p class="instruccion-corta">Silueta de tu Goldfish:</p>
+          <div class="cuadrícula-opciones">
+            <button class="btn-opcion-item activa" onclick="previsualizarEspecie('pez-goldfish')">🐠 Predeterminado</button>
+          </div>
+        </div>
+
+        <div id="tab-color" class="contenido-pestana">
+          <p class="instruccion-corta">Paleta de colores pastel:</p>
+          <div class="cuadrícula-opciones-colores">
+            <button class="btn-color-circulo col-naranja" onclick="previsualizarColor('color-naranja')"></button>
+            <button class="btn-color-circulo col-rosa" onclick="previsualizarColor('color-rosa')"></button>
+            <button class="btn-color-circulo col-amarillo" onclick="previsualizarColor('color-amarillo')"></button>
+            <button class="btn-color-circulo col-azul" onclick="previsualizarColor('color-azul')"></button>
+          </div>
+        </div>
+
+        <div id="tab-accesorios" class="contenido-pestana">
+          <p class="instruccion-corta">Equipa detalles tiernos:</p>
+          <div class="cuadrícula-opciones grid-accesorios">
+            <button class="btn-opcion-item" onclick="previsualizarAccesorio('cabeza', '🎩')">🎩 Gorrito</button>
+            <button class="btn-opcion-item" onclick="previsualizarAccesorio('cabeza', '🌸')">🌸 Flor</button>
+            <button class="btn-opcion-item" onclick="previsualizarAccesorio('cabeza', '🍀')">🍀 Trébol</button>
+            <button class="btn-opcion-item" onclick="previsualizarAccesorio('ojo', '👓')">👓 Gafas</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="barra-acciones-estilo">
+        <button class="btn-accion-limpiar" onclick="limpiarPrevisualizacion()">Quitar todo</button>
+        <button class="btn-accion-guardar" onclick="guardarCambiosEstilo()">Guardar ✨</button>
+      </div>
+    </div>
+
+    <div id="panel-museo" class="modal-interno-juego">
+      <div class="tarjeta-cozy text-center">
+        <h3>🏛️ Galería de Deseos</h3>
+        <p>Aquí se guardarán los deseos que vayas cumpliendo diariamente.</p>
+        <div class="lista-logros-vacia">¡Tu primer deseo está en proceso de cuidado! ⭐</div>
+        <button class="btn-opcion-item" style="margin-top:15px; width:100%;" onclick="cerrarPanelMuseo()">Volver</button>
+      </div>
+    </div>
+
+    <div class="barra-inferior-cozy">
+      <button class="btn-menu" onclick="alimentarPezAnimacion()">
+        <span class="menu-emoji">🫧</span>
+        <span>Alimentar</span>
+      </button>
+      <button class="btn-menu" onclick="abrirPanelEstilo()">
+        <span class="menu-emoji">🌸</span>
+        <span>Estilo</span>
+      </button>
+      <button class="btn-menu" onclick="reproducirSonidoBurbuja()">
+        <span class="menu-emoji">🌊</span>
+        <span>Acuario</span>
+      </button>
+      <button class="btn-menu" onclick="abrirPanelMuseo()">
+        <span class="menu-emoji">🏛️</span>
+        <span>Museo</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
